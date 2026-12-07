@@ -1,4 +1,19 @@
-[![curseforge](https://cf.way2muchnoise.eu/full_1362062_downloads.svg)](https://www.curseforge.com/minecraft/mc-mods/carpet-variants)
+# Copper Deco
+
+[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/copper-deco)
+
+Decorate floors, walls, and ceilings with new copper tiles. Tiles are made with a stonecutter, except for the basic copper block tile.
+
+![Copper tile example](https://i.postimg.cc/rmVmqJkj/image.png)
+
+Combine tiles into a block with different faces:
+
+![Multi-face copper tiles](https://i.postimg.cc/YCXN5RLv/image.png)
+![Multi-face copper tiles installed](https://i.postimg.cc/Vk3v00x8/image.png)
+
+## Links and badges
+
+[![curseforge](https://cf.way2muchnoise.eu/full_1362062_downloads.svg)](https://www.curseforge.com/minecraft/mc-mods/copper-deco)
 
 
 ![neoforge](https://github.com/thomasglasser/thomasglasser/blob/main/files/badges/cozy/supported/neoforge_64h.png?raw=true)

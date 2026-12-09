@@ -141,7 +141,7 @@ public class BaseCopperTileBlock extends NoGravityVariantBlock implements Weathe
 
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
-        return getNext(state).isPresent();
+        return weatherState != WeatherState.OXIDIZED;
     }
 
     @Override

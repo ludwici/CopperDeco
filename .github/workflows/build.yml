@@ -57,6 +57,26 @@ jobs:
                   assert count >= 32, f"{folder}: found only {count} JSON resources"
           print(f"Verified {jars[0]} and Carpets Core Fabric 26.4 dependency")
           PY
+      - name: Smoke-test Fabric server initialization
+        run: |
+          mkdir -p run
+          echo eula=true > run/eula.txt
+          set +e
+          timeout --signal=TERM --kill-after=10s 150s ./gradlew runServer --no-daemon --stacktrace 2>&1 | tee /tmp/copperdeco-server-smoke.log
+          status=${PIPESTATUS[0]}
+          set -e
+          if grep -qE 'Registry loading errors|Failed to load registries due to errors|ExceptionInInitializerError|Could not execute entrypoint stage' /tmp/copperdeco-server-smoke.log; then
+            echo "Server initialization failed"
+            exit 1
+          fi
+          if ! grep -qF 'Done (' /tmp/copperdeco-server-smoke.log; then
+            echo "Dedicated server did not finish starting"
+            exit 1
+          fi
+          if [ "$status" -ne 0 ] && [ "$status" -ne 124 ]; then
+            echo "Server command failed with status $status"
+            exit "$status"
+          fi
       - name: Validate CurseForge publication (dry run)
         env:
           CURSEFORGE_TOKEN: dry-run-only

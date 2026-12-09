@@ -1,12 +1,12 @@
-name: Build Copper Deco NeoForge 26.3
+name: Build Copper Deco NeoForge 26.4
 
 on:
   push:
     branches:
-      - 26.3-neo
+      - 26.4-neo
   pull_request:
     branches:
-      - 26.3-neo
+      - 26.4-neo
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew clean build --no-daemon --stacktrace
-      - name: Generate and validate fresh 26.3 data
+      - name: Generate and validate fresh 26.4 data
         run: |
           ./gradlew runData --no-daemon --stacktrace
           python3 - <<'PY'
@@ -45,8 +45,8 @@ jobs:
               for criterion in doc.get("criteria", {}).values():
                   if criterion.get("trigger") == "minecraft:recipe_unlocked":
                       conditions = criterion["conditions"]
-                      assert isinstance(conditions.get("recipes"), str) and "recipe" not in conditions, f"Invalid 26.3 recipe-unlocked trigger: {path}"
-          print("Validated generated 26.3 recipes, advancements and 32 block loot tables")
+                      assert isinstance(conditions.get("recipes"), str) and "recipe" not in conditions, f"Invalid 26.4 recipe-unlocked trigger: {path}"
+          print("Validated generated 26.4 recipes, advancements and 32 block loot tables")
           PY
       - name: Validate packed resources and Carpets Core metadata
         run: |
@@ -59,8 +59,8 @@ jobs:
           import tomllib
 
           props = Path("gradle.properties").read_text()
-          assert "carpetcore_file_id=9578858" in props
-          jars = [p for p in Path("build/libs").glob("copperdeco-neo-26.3-*.jar") if not any(s in p.stem for s in ("-sources", "-dev", "-javadoc"))]
+          assert "carpetcore_file_id=10155463" in props
+          jars = [p for p in Path("build/libs").glob("copperdeco-neo-26.4-*.jar") if not any(s in p.stem for s in ("-sources", "-dev", "-javadoc"))]
           assert len(jars) == 1, f"Expected exactly one NeoForge JAR: {jars}"
           with ZipFile(jars[0]) as jar:
               files = set(jar.namelist())
@@ -87,9 +87,9 @@ jobs:
                       if criterion["trigger"] == "minecraft:recipe_unlocked":
                           conditions = criterion["conditions"]
                           assert "recipe" not in conditions, f"Outdated 26.2 trigger schema in {name}"
-                          assert isinstance(conditions.get("recipes"), str), f"Invalid 26.3 recipe-unlocked schema in {name}"
+                          assert isinstance(conditions.get("recipes"), str), f"Invalid 26.4 recipe-unlocked schema in {name}"
                           assert conditions["recipes"] in advancement["rewards"]["recipes"], f"Recipe mismatch in {name}"
-          print(f"Verified {jars[0]} and Carpets Core NeoForge 26.3 dependency")
+          print(f"Verified {jars[0]} and Carpets Core NeoForge 26.4 dependency")
           PY
       - name: Smoke-test NeoForge server world loading
         run: |
@@ -118,10 +118,11 @@ jobs:
       - name: Upload NeoForge JAR
         uses: actions/upload-artifact@v4
         with:
-          name: copperdeco-neoforge-26.3
+          name: copperdeco-neoforge-26.4
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
             !build/libs/*-dev.jar
+            !build/libs/*-dev-shadow.jar
             !build/libs/*-javadoc.jar
           if-no-files-found: error

@@ -1,4 +1,4 @@
-name: Publish Copper Deco NeoForge 26.3 to CurseForge
+name: Publish Copper Deco NeoForge 26.4 to CurseForge
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: copperdeco-neoforge-26.3-curseforge
+  group: copperdeco-neoforge-26.4-curseforge
   cancel-in-progress: false
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
           import json
           import tomllib
 
-          jars = list(Path("build/libs").glob("copperdeco-neo-26.3-1.0.3.jar"))
+          jars = list(Path("build/libs").glob("copperdeco-neo-26.4-1.0.3.jar"))
           assert len(jars) == 1, f"Unexpected release JARs: {jars}"
           with ZipFile(jars[0]) as jar:
               files = jar.namelist()

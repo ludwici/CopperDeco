@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'idea'
 }
 
@@ -14,7 +14,6 @@ version = mod_version
 group = mod_group_id
 
 repositories {
-    mavenLocal()
     mavenCentral()
     maven {
         url "https://cursemaven.com"
@@ -129,7 +128,7 @@ idea {
 
 publishMods {
     file = tasks.named("jar", Jar).flatMap { it.archiveFile }
-    changelog = "Added Minecraft 26.3 support; fixed recipe advancements and updated NeoForge metadata. Requires Carpets Core 1.3.1."
+    changelog = "Added Minecraft 26.4 support. Requires Carpets Core 1.3.1."
     version = "${minecraft_version}-${mod_version}"
     displayName = tasks.named("jar", Jar).flatMap { it.archiveFile }.map { it.asFile.name }
     type = STABLE

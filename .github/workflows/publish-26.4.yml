@@ -1,4 +1,4 @@
-name: Publish Copper Deco Fabric 26.3 to CurseForge
+name: Publish Copper Deco Fabric 26.4 to CurseForge
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: copperdeco-fabric-26.3-curseforge
+  group: copperdeco-fabric-26.4-curseforge
   cancel-in-progress: false
 
 jobs:
@@ -32,12 +32,12 @@ jobs:
           from zipfile import ZipFile
           import json
 
-          jars = list(Path("build/libs").glob("copperdeco-fabric-26.3-1.0.3.jar"))
+          jars = list(Path("build/libs").glob("copperdeco-fabric-26.4-1.0.3.jar"))
           assert len(jars) == 1, f"Unexpected release JARs: {jars}"
           with ZipFile(jars[0]) as jar:
               meta = json.loads(jar.read("fabric.mod.json").decode("utf-8"))
               assert meta["id"] == "copperdeco" and meta["version"] == "1.0.3"
-              assert meta["depends"]["minecraft"] == "26.3"
+              assert meta["depends"]["minecraft"] == "26.4"
               assert meta["depends"]["carpetscore"] == ">=1.3.1"
               assert meta["icon"] in jar.namelist()
           print(f"Release verified: {jars[0]}")

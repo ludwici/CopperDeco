@@ -1,35 +1,19 @@
-# Copper Deco — NeoForge 26.4
+<p>Expand your decorative possibilities in Minecraft with <strong>Copper Deco</strong>. This mod allows you to place new copper tiles not only on floors but also on walls and ceilings. Create unique interiors and highlight the style of your home by using copper tiles to decorate any surface. All tiles (except simple copper block tile) crafted by stonecutting.</p>
 
-Prepared source port from the working `26.3-neo` branch, retaining the **Carpets Core** dependency and all 32 copper tile variants. The original face-placement logic remains in `com.ludwici.carpetscore.api.block.NoGravityVariantBlock`; Copper Deco does not replace it.
+<p><a href="https://www.curseforge.com/linkout?remoteUrl=https%253a%252f%252fpostimg.cc%252f8FYDHLsf"><img src="https://i.postimg.cc/rmVmqJkj/image.png" alt="image.png"></a></p>
 
-## Requirements
+<p>You can create a block with different faces from tiles:</p>
 
-- Minecraft 26.4
-- NeoForge 26.4.0.0-beta (or a compatible later 26.4 build)
-- Java 25
-- A **NeoForge 26.4 build** of Carpets Core
+<p><a href="https://www.curseforge.com/linkout?remoteUrl=https%253a%252f%252fpostimg.cc%252fgxZ6RvDp"><img src="https://i.postimg.cc/YCXN5RLv/image.png" alt="image.png"></a></p>
 
-## Set up the Carpets Core version
+<p><a href="https://www.curseforge.com/linkout?remoteUrl=https%253a%252f%252fpostimg.cc%252f0z0PLj5W"><img src="https://i.postimg.cc/Vk3v00x8/image.png" alt="image.png"></a></p>
 
-The 26.4 dependency is now pinned to the [Carpets Core NeoForge 26.4 CurseForge file](https://www.curseforge.com/minecraft/mc-mods/carpets-core/files/10155463):
+<p><img src="https://cf.way2muchnoise.eu/versions/1362062.svg" alt="versions"></p>
 
-```properties
-carpetcore_file_id=10155463
-carpetcore_version=1.3.1
-```
+<p><img src="https://github.com/thomasglasser/thomasglasser/blob/main/files/badges/cozy/supported/neoforge_64h.png?raw=true" alt="neoforge"> <img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_64h.png" alt="fabric"> <a href="https://www.patreon.com/ludwici"><img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/patreon-singular_64h.png" alt="patreon-singular"></a> <a href="https://www.curseforge.com/linkout?remoteUrl=https%253a%252f%252fko-fi.com%252fludwici"><img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/donate/kofi-singular-alt_64h.png" alt="kofi-singular"></a></p>
 
-Update the file ID and minimum version only when publishing a newer Carpets Core build; CurseForge file IDs and mod versions are different values.
+<p>My modpacks:<br><a href="https://www.curseforge.com/minecraft/modpacks/cobblewatch"><img src="https://i.postimg.cc/kg0VTRKw/Untitled-125.jpg" alt="cobblewatch"></a></p>
 
-The Gradle dependency and runtime dependency declaration both remain required. The code keeps the library's `NoGravityVariantBlock` inheritance. No separate geometry implementation is included.
+<p>Check my other mods:</p>
 
-## Links
-
-- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/copper-deco) — mod downloads
-- [Source code](https://github.com/ludwici/CopperDeco) — GitHub repository
-- [Issue tracker](https://github.com/ludwici/CopperDeco/issues) — bug reports and requests
-
-## Build and status
-
-After updating the library dependency, run `./gradlew clean build` locally. `runData` writes to `build/generated/datagen/` so that the committed block models, loot tables, recipes, and tags in `src/generated/resources/` are not overwritten.
-
-GitHub Actions builds this branch with the NeoForge 26.4 Carpets Core JAR from CurseForge and checks the packaged metadata and resources. The build result is reported by CI. If the Carpets Core API changes later, matching source adjustments may be required.
+<p><a href="https://www.curseforge.com/minecraft/mc-mods/carpet-variants"><img src="https://i.imgur.com/G1XpmL4.png" alt="carpet-variants"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/copper-deco"><img src="https://i.postimg.cc/8c2kJqYK/copperdeco125.png" alt="copper-deco"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/mob-loot-variants"><img src="https://i.imgur.com/n1X16BM.png" alt="mob-loot-variants"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/better-block-sounds-fork"><img src="https://i.imgur.com/epM9STT.png" alt="better-block-sounds-fork"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/slime-overhaul"><img src="https://i.postimg.cc/7LPXcWkr/so-logo-mini.png" alt="slime-overhaul"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/polyglot"><img src="https://i.postimg.cc/d3RCh0RZ/polyglot-mini.jpg" alt="polyglot"></a> <a href="https://www.curseforge.com/hytale/mods/weapon-mastery"><img src="https://i.postimg.cc/C1fM4HHC/WM125.jpg" alt="weapon-mastery"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/big-water"><img src="https://i.postimg.cc/NMB0gG5S/icon.png" alt="bigwater"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/tooltipfix-modern"><img src="https://i.postimg.cc/6qSwj7h9/637375641204961499.jpg" alt="tooltipfixmodern"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/geotagged-screenshots-modern"><img src="https://i.postimg.cc/Hk1LqTBC/638380104633127064-125.png" alt="geotagged-screenshots-modern"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/ad-astra-emi-compat"><img src="https://i.postimg.cc/RFhC7hVf/Ad-Astra-EMI-Compat-logo-125.png" alt="ad-astra-emi-compat"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/cobblemon-raid-den-icons"><img src="https://i.postimg.cc/fywpGqft/cri.png" alt="cobblemon-raid-den-icons"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/cobblemon-pokedex-network"><img src="https://i.postimg.cc/pLhfzVGZ/cpn.png" alt="cobblemon-pokedex-network"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/cobblemon-streamer-mode"><img src="https://i.postimg.cc/8zX55R0Q/csm.png" alt="cobblemon-streamer-mode"></a></p>

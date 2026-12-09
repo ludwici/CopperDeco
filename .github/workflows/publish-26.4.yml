@@ -1,0 +1,51 @@
+name: Publish Copper Deco 26.4 to CurseForge
+
+on:
+  push:
+    branches: ['1.21.1']
+    paths:
+      - '.github/workflows/publish-26.4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copperdeco-26.4-curseforge
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-copperdeco-26.4]'))
+    name: ${{ matrix.loader }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - loader: fabric
+            branch: 26.4-fabric
+            sha: 21fa10a72b765eac011b60bb936f382a107adffb
+          - loader: neoforge
+            branch: 26.4-neo
+            sha: 5478a902ddd72bed42fb2e2b3b2d14d618099227
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'push' && matrix.sha || matrix.branch }}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build and validate release
+        env:
+          CURSEFORGE_TOKEN: dry-run-only
+        run: bash ./gradlew clean build publishCurseforge -PpublishDryRun=true --no-daemon --stacktrace
+      - name: Publish only to CurseForge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          test -n "$CURSEFORGE_TOKEN" || { echo "Missing CURSEFORGE_TOKEN"; exit 1; }
+          bash ./gradlew publishCurseforge -PpublishDryRun=false --no-daemon --stacktrace

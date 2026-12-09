@@ -55,6 +55,15 @@ jobs:
               for folder in ("assets/copperdeco/blockstates/", "assets/copperdeco/items/", "data/copperdeco/loot_table/blocks/"):
                   count = sum(name.startswith(folder) and name.endswith(".json") for name in files)
                   assert count >= 32, f"{folder}: found only {count} JSON resources"
+              advancements = [name for name in files if "/advancement/recipes/" in name and name.endswith(".json")]
+              assert len(advancements) == 49, f"Expected 49 recipe advancements, found {len(advancements)}"
+              for name in advancements:
+                  advancement = json.loads(jar.read(name))
+                  for criterion in advancement["criteria"].values():
+                      if criterion["trigger"] == "minecraft:recipe_unlocked":
+                          conditions = criterion["conditions"]
+                          assert "recipe" not in conditions and isinstance(conditions.get("recipes"), str), f"Invalid recipe trigger: {name}"
+                          assert conditions["recipes"] in advancement["rewards"]["recipes"], f"Recipe mismatch: {name}"
           print(f"Verified {jars[0]} and Carpets Core Fabric 26.4 dependency")
           PY
       - name: Smoke-test Fabric server initialization

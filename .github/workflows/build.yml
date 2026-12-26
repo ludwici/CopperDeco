@@ -43,9 +43,9 @@ jobs:
               files = set(jar.namelist())
               metadata = json.loads(jar.read("fabric.mod.json").decode("utf-8"))
               assert metadata["id"] == "copperdeco"
-              assert metadata["version"] == "1.0.3"
+              assert metadata["version"] == "1.0.4"
               assert metadata["icon"] == "copperdeco.png"
-              assert metadata["depends"]["minecraft"] == "26.4"
+              assert metadata["depends"]["minecraft"] == "~26.4"
               assert metadata["depends"]["carpetscore"] == ">=1.3.1"
               assert metadata["contact"]["homepage"] == "https://www.curseforge.com/minecraft/mc-mods/copper-deco"
               assert metadata["contact"]["issues"] == "https://github.com/ludwici/CopperDeco/issues"

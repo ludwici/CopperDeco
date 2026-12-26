@@ -33,12 +33,12 @@ jobs:
           import json
           import tomllib
 
-          jars = list(Path("build/libs").glob("copperdeco-neo-26.4-1.0.3.jar"))
+          jars = list(Path("build/libs").glob("copperdeco-neo-26.4-1.0.4.jar"))
           assert len(jars) == 1, f"Unexpected release JARs: {jars}"
           with ZipFile(jars[0]) as jar:
               files = jar.namelist()
               meta = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))
-              assert any(mod["modId"] == "copperdeco" and mod["version"] == "1.0.3" for mod in meta["mods"])
+              assert any(mod["modId"] == "copperdeco" and mod["version"] == "1.0.4" for mod in meta["mods"])
               assert any(dep["modId"] == "carpetscore" and dep["type"] == "required" for dep in meta["dependencies"]["copperdeco"])
               recipes = [name for name in files if name.endswith(".json") and "/advancement/recipes/" in name]
               assert len(recipes) == 49, f"Expected 49 recipe advancements, got {len(recipes)}"

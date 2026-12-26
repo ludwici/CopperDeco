@@ -66,7 +66,7 @@ jobs:
               files = set(jar.namelist())
               metadata = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))
               mod = next(m for m in metadata["mods"] if m["modId"] == "copperdeco")
-              assert mod["version"] == "1.0.3"
+              assert mod["version"] == "1.0.4"
               assert mod["iconFile"] == "copperdeco.png"
               assert mod["displayURL"] == "https://www.curseforge.com/minecraft/mc-mods/copper-deco"
               assert metadata["issueTrackerURL"] == "https://github.com/ludwici/CopperDeco/issues"
